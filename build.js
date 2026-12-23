@@ -17,5 +17,4 @@ const html=read('index.html')
    scripts.push('<script>\n'+read(name)+'\n</script>');return '';
  })
  .replace('</body>',()=>scripts.join('\n')+'\n</body>');
-fs.writeFileSync(file('MathLab.html'),html);
-
+fs.writeFileSync(file('MathLab.html'),html.split(/\r?\n/).map(line=>line.trimEnd()).join('\n'));

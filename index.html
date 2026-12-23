@@ -10,6 +10,7 @@
   <script defer src="lessons.js"></script>
   <script defer src="graphs.js"></script>
   <script defer src="formulas.js"></script>
+  <script defer src="advanced.js"></script>
   <script defer src="ui.js"></script>
 </head>
 <body>
@@ -29,7 +30,9 @@
 </header>
 <main class="wrap">
   <div class="intro">
-    <div class="copy"><button id="index"></button><h1></h1><p id="question"></p></div>
+    <div class="copy"><button id="index"></button><h1></h1><p id="question"></p>
+      <div class="shortcuts"><button id="practiceLink">模拟题精讲 <i data-icon="down"></i></button><button class="openPapers">十年真题 <i data-icon="book"></i></button></div>
+    </div>
     <svg id="art" viewBox="0 0 480 176" aria-hidden="true"></svg>
   </div>
   <div class="desk">
@@ -68,6 +71,22 @@
       <p id="feedback" role="status"></p>
     </section>
   </div>
+  <div class="desk practice">
+    <section class="panel workbook" tabindex="-1" aria-labelledby="practiceTitle">
+      <div class="top"><h2 id="practiceTitle"><i data-icon="pen"></i>模拟题精讲</h2><span class="tag">原创综合题</span></div>
+      <p id="challenge"></p>
+      <details id="tactic"><summary>解题提示</summary><p></p></details>
+      <div class="top solution-bar"><h3>分步解析 <span id="progress"></span></h3><button id="expand">全部展开</button></div>
+      <ol id="working" aria-live="polite"></ol>
+      <div id="conclusion" hidden><b>最终结论</b><p></p></div>
+      <button id="reveal"></button>
+    </section>
+    <section class="panel papers">
+      <div class="top"><h2><i data-icon="book"></i>十年真题</h2><button class="openPapers">全部真题索引 <i data-icon="right"></i></button></div>
+      <p id="relatedLabel"></p><div id="related"></div>
+      <p class="note">2017–2026 年，每卷精选 4 题。站内可读题意和分步解析，点击题号可联网核对「轲说」收录的原题。</p>
+    </section>
+  </div>
   <div id="browse"><button id="back"></button><button id="forward"></button></div>
 </main>
 <dialog id="directory" aria-labelledby="listTitle">
@@ -79,6 +98,33 @@
   </div>
   <div id="subjects"></div><div class="summary"><span id="totals"></span><select id="chapter" aria-label="选择章节"></select></div><div id="items"></div>
 </dialog>
+<dialog id="archive" aria-labelledby="archiveTitle">
+  <form method="dialog"><button aria-label="关闭真题索引"><i data-icon="close"></i></button></form>
+  <h2 id="archiveTitle">十年真题索引</h2>
+  <p class="note">2017–2026 年 · 30 套试卷，每卷选 4 题。点击考点回到实验，点击题号联网查看原题。</p>
+  <div class="filter">
+    <select id="examYear" aria-label="真题年份"><option value="">全部年份</option></select>
+    <select id="examType" aria-label="真题卷型"><option value="">全部卷型</option><option value="1">数学一</option><option value="2">数学二</option><option value="3">数学三</option></select>
+    <input id="examSearch" type="search" placeholder="搜索考点，如协方差" aria-label="搜索真题考点">
+    <span id="examCount" role="status"></span>
+  </div>
+  <div id="examList"></div>
+</dialog>
+<dialog id="solution" aria-labelledby="solutionMeta">
+  <div class="solution-head">
+    <h2 id="solutionMeta"></h2>
+    <form method="dialog"><button aria-label="关闭真题精讲" autofocus><i data-icon="close"></i></button></form>
+  </div>
+  <div class="solution-body">
+    <p class="note">题意转述 · 长公式可左右滑动 · <a id="solutionSource" target="_blank" rel="noopener noreferrer">联网核对原题 ↗</a></p>
+    <p id="solutionProblem"></p>
+    <details id="solutionHint"><summary>解题切入点</summary><p></p></details>
+    <div class="top solution-bar"><h3>分步解析 <span id="solutionProgress"></span></h3><button id="solutionExpand">全部展开</button></div>
+    <ol class="paper-steps" id="solutionSteps" aria-live="polite"></ol>
+    <div class="paper-answer" id="solutionAnswer" hidden><b>最终答案</b><p></p></div>
+    <button id="solutionReveal"></button>
+  </div>
+</dialog>
 <footer class="wrap"><span>Math Lab　·　数学可视化实验室</span><span>离线可用　/　本地计算</span></footer>
 <dialog id="help" aria-labelledby="helpTitle">
   <form method="dialog"><button aria-label="关闭"><i data-icon="close"></i></button></form>
@@ -88,6 +134,7 @@
     <li><b>改一个参数。</b>在导数和行列式实验中拖动图上的圆点，或选中滑块后按方向键微调。贝叶斯实验可以切换到只看报警产品。</li>
     <li><b>观察变化。</b>点击蓝色播放按钮自动演示，再次点击可暂停。重置会恢复当前实验的初始参数。</li>
     <li><b>读懂公式。</b>用分步讲解的左右箭头查看推导，再做一道随堂小测。答错后可以重新选择。</li>
+    <li><b>试做综合题。</b>先独立作答，卡住时打开解题提示。逐步核对计算后，在十年真题中找同类题练习。手机上遇到长公式可以左右滑动。</li>
   </ol>
   <p>课堂投屏时可点击右上角的全屏按钮，按 Esc 退出。每个考点都可以收藏。卷型标签按近年公开大纲资料整理，便于复习定位，报考时请核对当年正式大纲。</p>
 </dialog>

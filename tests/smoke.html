@@ -26,6 +26,12 @@ frame.onload=async()=>{
      for(let id=1;id<=count;id++){
        const key=width+' #'+id;
        win.history.replaceState(null,'','#lab-'+id);win.dispatchEvent(new Event('hashchange'));
+       check($('#challenge').textContent.trim()&&$('#explain .reading'),key+' 讲义');
+       check($('#conclusion').hidden&&!$('#working li'),key+' 切换后收起解析');
+       $('#reveal').click();check(doc.querySelectorAll('#working li').length===1,key+' 单步');
+       $('#expand').click();
+       check(doc.querySelectorAll('#working li').length>=6&&!$('#conclusion').hidden,key+' 模拟题推导');
+       check($('#related article .paper-solution'),key+' 关联真题');
        check($('#index b').textContent.endsWith(String(id)),key+' 切换');
        const slider=$('input[type=range]');
        for(const v of [slider.max,slider.min]){
@@ -40,6 +46,30 @@ frame.onload=async()=>{
        check(doc.documentElement.scrollWidth<=win.innerWidth+1,key+' 页面横向溢出');
        if(id%6===0){report.textContent=key;await wait()}
      }
+     $('.openPapers').click();
+     check($('#archive').open&&doc.querySelectorAll('#examList article').length===120,'真题总数');
+     $('#examType').value='1';event($('#examType'),'change');
+     $('#examYear').value='2020';event($('#examYear'),'change');
+     check(doc.querySelectorAll('#examList article').length===4,'按年、卷筛选');
+     $('#examSearch').value='协方差';event($('#examSearch'),'input');
+     check($('#examList a')?.hash==='#q-161','检索协方差');
+     $('#examSearch').value=$('#examType').value=$('#examYear').value='';event($('#examYear'),'change');
+     const buttons=doc.querySelectorAll('#examList .paper-solution');
+     check(buttons.length===120,'精讲数');
+     for(const [i,button] of buttons.entries()){
+       const key=width+' 真题 '+(i+1);
+       button.click();
+       check($('#solution').open&&$('#solutionAnswer').hidden,key+' 题意');
+       check($('#solutionSource').href===button.parentElement.querySelector('a').href,key+' 原题链接');
+       $('#solutionReveal').click();check(doc.querySelectorAll('#solutionSteps li').length===1,key+' 单步');
+       $('#solutionExpand').click();
+       check(doc.querySelectorAll('#solutionSteps li').length>=6,key+' 推导');
+       check(!$('#solutionAnswer').hidden&&$('#solutionAnswer p').textContent.trim(),key+' 最终答案');
+       check($('#solution').scrollWidth<=$('#solution').clientWidth+1,key+' 弹窗溢出');
+       $('#solution').close();check($('#archive').open,key+' 返回索引');
+       if(i%10===0){report.textContent=key;await wait()}
+     }
+     $('#archive').close();
    }
    document.title=report.textContent='PASS 120 × 2';
  }catch(e){document.title=report.textContent='FAIL '+e.message;throw e}

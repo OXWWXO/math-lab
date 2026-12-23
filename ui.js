@@ -139,6 +139,7 @@ function page(n){
  if(topic.kind==='derivative'&&state.curve===1)example='取 f(x)=x³，立方差展开后，差商为 3x₀²+3x₀h+h²。让 h 趋于 0，含 h 的项都消失，留下 3x₀²。';
  if(topic.kind==='derivative'&&state.curve===2)example='取 f(x)=sin x，和差化积后，差商为 cos(x₀+h/2) 乘以 sin(h/2)/(h/2)。后一个因子趋于 1，所以斜率趋于 cos x₀。';
  $('#explain').textContent=[topic.idea,topic.rule,example][step];
+ if(step===0)$('#explain').insertAdjacentHTML('beforeend','<p class="reading">'+advancedLessons[topic.id-1].guide+'</p>');
  if(step===1&&topic.kind)$('#explain').insertAdjacentHTML('beforeend','<div class="reference">'+formulas[topic.id-1]+'</div>');
 }
 $('#prev').onclick=()=>page(step-1);$('#next').onclick=()=>page(step+1);
@@ -160,6 +161,106 @@ function quiz(){
    $('#answers').append(b);
  }
 }
+function practice(){
+ const entry=advancedLessons[topic.id-1];
+ $('#challenge').innerHTML=entry.question;
+ $('#tactic').open=false;
+ $('#tactic p').innerHTML=entry.tactic;
+ $('#conclusion p').innerHTML=entry.conclusion;
+ bindSteps(entry.steps,{
+  list:$('#working'),answer:$('#conclusion'),question:$('#challenge'),
+  progress:$('#progress'),expand:$('#expand'),reveal:$('#reveal')
+ });
+ relatedPapers();
+}
+function bindSteps(steps,{list,answer,question,progress,expand,reveal}){
+ const total=steps.length;
+ function display(count){
+  if(count===0)list.replaceChildren();
+  while(list.children.length<count){
+   const row=document.createElement('li');
+   row.innerHTML=steps[list.children.length];
+   list.append(row);
+  }
+  progress.textContent=count+' / '+total;
+  answer.hidden=count!==total;
+  expand.textContent=count===total?'全部收起':'全部展开';
+  reveal.textContent=count===total?'收起解析':'查看第 '+(count+1)+' 步';
+ }
+ expand.onclick=()=>display(list.children.length===total?0:total);
+ reveal.onclick=()=>{
+  const count=list.children.length;
+  display(count===total?0:count+1);
+  if(count===total)question.scrollIntoView({block:'center'});
+  else reveal.scrollIntoView({block:'nearest'});
+ };
+ display(0);
+}
+$('#practiceLink').onclick=()=>{stop();$('.workbook').focus({preventScroll:true});$('.workbook').scrollIntoView()};
+const archive=$('#archive');
+function paperRow(item){
+ const row=document.createElement('article'),link=document.createElement('a');
+ link.textContent=`${item.year} 年 · 数学${'一二三'[item.paper-1]} · 第 ${item.question} 题 ↗`;
+ link.href=item.source;link.target='_blank';link.rel='noopener noreferrer';
+ const lesson=document.createElement('button');
+ lesson.textContent=lessons[item.lesson-1].title;
+ lesson.onclick=()=>{if(archive.open)archive.close();go(lessons[item.lesson-1])};
+ row.append(link,lesson);
+ const solution=document.createElement('button');
+ solution.className='paper-solution';solution.textContent='站内精讲 · 逐步推导';
+ solution.onclick=()=>showPaperSolution(item);row.append(solution);
+ const tip=document.createElement('details'),label=document.createElement('summary'),text=document.createElement('p');
+ label.textContent='解题切入点';text.textContent=item.hint;
+ tip.append(label,text);row.append(tip);return row;
+}
+function showPaperSolution(item){
+ const data=item.solution;
+ stop();
+ $('#solutionMeta').textContent=item.year+' 年 · 数学'+('一二三'[item.paper-1])+' · 第 '+item.question+' 题';
+ $('#solutionSource').href=item.source;
+ $('#solutionProblem').innerHTML=data.problem;
+ $('#solutionHint').open=false;
+ $('#solutionHint p').textContent=item.hint;
+ $('#solutionAnswer p').innerHTML=data.answer;
+ bindSteps(data.steps,{
+  list:$('#solutionSteps'),answer:$('#solutionAnswer'),question:$('#solutionProblem'),
+  progress:$('#solutionProgress'),expand:$('#solutionExpand'),reveal:$('#solutionReveal')
+ });
+ // Keep the index open underneath so closing a solution restores focus and scroll position.
+ $('#solution').showModal();
+ $('#solution').scrollTop=0;
+}
+function relatedPapers(){
+ const type=$('#paper').value;
+ const available=pastPapers.filter(p=>!type||String(p.paper)===type);
+ let selected=available.filter(p=>p.lesson===topic.id),label='本节考点';
+ if(!selected.length){
+  selected=available.filter(p=>lessons[p.lesson-1].index===topic.index);label='同章练习';
+ }
+ if(!selected.length){
+  selected=available.filter(p=>lessons[p.lesson-1].subject===topic.subject);label='同学科拓展';
+ }
+ $('#relatedLabel').textContent=label+' · '+topic.name;
+ $('#related').replaceChildren(...selected.slice(0,3).map(paperRow));
+}
+for(const year of new Set(pastPapers.map(p=>p.year)))$('#examYear').add(new Option(year+' 年',year));
+function examView(){
+ const year=$('#examYear').value,type=$('#examType').value;
+ const query=$('#examSearch').value.trim().toLowerCase();
+ const rows=pastPapers.filter(p=>{
+  const t=lessons[p.lesson-1];
+  return (!year||p.year===+year)&&(!type||p.paper===+type)&&
+   [t.name,t.title,p.hint].join(' ').toLowerCase().includes(query);
+ });
+ $('#examCount').textContent=rows.length+' 题';
+ $('#examList').replaceChildren(...rows.map(paperRow));$('#examList').scrollTop=0;
+ if(!rows.length)$('#examList').textContent='没找到相关真题。换个关键词，或选择全部年份和卷型。';
+}
+$('#examSearch').oninput=$('#examYear').onchange=$('#examType').onchange=examView;
+all('.openPapers').forEach(button=>button.onclick=()=>{
+ stop();$('#examType').value=$('#paper').value;examView();archive.showModal();
+});
+
 function go(t){
  if(!t)return;
  if(location.hash==='#lab-'+t.id)show();else location.hash='lab-'+t.id;
@@ -187,7 +288,7 @@ function show(){
  $('#plotTitle').textContent=({derivative:'函数图像',det:'向量与面积',bayes:'产品检测',field:'向量场',vec:'向量图',surface:'曲面与截线',bars:'数值比较',cloud:'样本散点图',sector:'扇形示意图'}[type]||'函数图像');
  $('#hint').textContent=({derivative:'拖动图中的 A、B 两点，观察斜率变化',det:'拖动向量端点 u、v，改变方向和长度',bayes:'切换到只看报警，比较蓝色与橙色的数量'}[topic.kind]||'调整滑块，对照图形与计算结果');
  $('#key').innerHTML=formulas[topic.id-1];
- makeControls();page(0);quiz();browse();draw();
+ makeControls();page(0);quiz();practice();browse();draw();
  window.scrollTo(0,0);
 }
 const directory=$('#directory');
@@ -214,7 +315,7 @@ function openCatalog(s){
 }
 $('#items').onclick=e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(id){directory.close();go(lessons[+id-1])}};
 $('#chapter').onchange=directoryView;$('#search').oninput=$('#paper').onchange=()=>{$('#chapter').value='';directoryView()};
-directory.onclose=()=>{if(topic.paper.includes($('#paper').value))browse()};
+directory.onclose=()=>{if(topic.paper.includes($('#paper').value)){browse();relatedPapers()}};
 $('#catalog small').textContent=lessons.length;
 $('#catalog').onclick=()=>openCatalog(-1);
 $('#index').onclick=()=>{openCatalog(topic.subject);$('#items [aria-current=true]')?.scrollIntoView({block:'center'})};

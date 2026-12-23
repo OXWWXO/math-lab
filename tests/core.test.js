@@ -56,3 +56,32 @@ for(const t of lessons)test(t.id+' '+t.title,()=>{
    }
  }
 });
+
+test('120 个专题的模拟题、提示、推导和结论齐全',()=>{
+ const entries=vm.runInNewContext(source('advanced.js')+';advancedLessons');
+ assert.equal(entries.length,lessons.length);
+ for(const [i,t] of entries.entries()){
+  assert.equal(t.id,lessons[i].id);
+  assert.ok(t.steps.length>=6);
+  for(const field of [t.guide,t.tactic,t.question,...t.steps,t.conclusion])assert.ok(field.trim());
+ }
+});
+test('十年三卷每卷 4 题，真题与解法逐一对应',()=>{
+ const papers=vm.runInNewContext(source('advanced.js')+';pastPapers');
+ assert.equal(papers.length,120);
+ assert.equal(new Set(papers.map(p=>p.source)).size,120);
+ assert.equal(new Set(papers.map(p=>[p.year,p.paper,p.question].join('-'))).size,120);
+ for(let year=2017;year<=2026;year++)for(let paper=1;paper<=3;paper++){
+  const rows=papers.filter(t=>t.year===year&&t.paper===paper);
+  assert.equal(rows.length,4);
+  for(const t of rows){
+   assert.ok(lessons[t.lesson-1].paper.includes(String(paper)));
+   assert.ok(t.source.startsWith(`https://keesay.cn/math/paper/math${paper}-${year}#q-`));
+   assert.ok(t.solution.steps.length>=6);
+   for(const field of [t.hint,t.solution.problem,...t.solution.steps,t.solution.answer])assert.ok(field.trim());
+  }
+ }
+ const cov=papers.find(p=>p.year===2020&&p.paper===1&&p.question===14);
+ assert.match(cov.hint,/协方差/);
+ assert.match(cov.solution.problem,/协方差/);
+});
