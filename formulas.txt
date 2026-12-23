@@ -1,0 +1,120 @@
+y=\sin(x-a)
+f^{-1}(f(x))=x
+a_n=2-\frac1n\longrightarrow 2
+-x^2\le x^2\sin(1/x)\le x^2
+\lim_{x\to0}\frac{\sin x}x=1,\quad \lim_{n\to\infty}(1+\tfrac1n)^n=e
+f(0^-)=f(0^+)=f(0)
+f(a)f(b)<0\ \Rightarrow\ \exists\,\xi:\ f(\xi)=0
+1-\cos x\sim\tfrac12 x^2\quad(x\to0)
+f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h
+f'_-(0)=-1,\quad f'_+(0)=1
+\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}
+y'=-\frac{F_x}{F_y}
+\frac{dy}{dx}=\frac{y'(t)}{x'(t)}
+f'(\xi)=\frac{f(b)-f(a)}{b-a}
+\lim_{x\to0}\frac{\ln(1+x)}{x}=\lim_{x\to0}\frac1{1+x}
+e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+R_n(x)
+f'(x)=3(x^2-1),\quad f''(x)=6x
+\lim_{x\to\infty}\big[f(x)-(kx+b)\big]=0
+\kappa=\frac{|y''|}{(1+y'^2)^{3/2}}
+E(q)=\frac{qR'(q)}{R(q)}
+\ln(1+x)\le x\quad(x>-1)
+\int f(x)\,dx=F(x)+C
+\int_0^b\frac{2x}{1+x^2}\,dx=\int_1^{1+b^2}\frac{du}u
+\int u\,dv=uv-\int v\,du
+\int_0^2 x^2\,dx=\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac{8i^2}{n^3}
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x)
+\int_1^\infty x^{-p}\,dx=\frac1{p-1}\quad(p>1)
+V=\pi\int_0^b(x^2-x^4)\,dx
+ds=\sqrt{1+(y')^2}\,dx
+W=\int_0^b F(x)\,dx
+C(q)=C(0)+\int_0^q C'(x)\,dx
+|\mathbf u\times\mathbf v|=|\mathbf u||\mathbf v|\sin\theta
+d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}
+z=x^2+y^2
+\left.\frac{xy}{x^2+y^2}\right|_{y=kx}=\frac{k}{1+k^2}
+dz=f_x\,dx+f_y\,dy
+\frac{dz}{dt}=z_x\frac{dx}{dt}+z_y\frac{dy}{dt}
+D_{\mathbf u}f=\nabla f\cdot\mathbf u
+D=f_{xx}f_{yy}-f_{xy}^2
+\nabla f=\lambda\nabla g,\qquad g(x,y)=c
+e^{2t}=1+2t+2t^2+o(t^2)
+\int_0^1 dx\int_0^x f\,dy=\int_0^1 dy\int_y^1 f\,dx
+dA=r\,dr\,d\theta
+dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta
+\oint P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA
+\iint_{\partial V}\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV
+\int_0^R 2\pi r e^{-r^2}\,dr=\pi(1-e^{-R^2})
+\int_A^B dF=F(B)-F(A)
+\operatorname{div}\mathbf F=P_x+Q_y
+I=\int r^2\,dm
+\sum_{n=0}^\infty q^n=\frac1{1-q}\quad(|q|<1)
+\sum_{n=1}^\infty\frac1{n^p}<\infty\iff p>1
+|R_n|\le\frac1{n+1}
+\sum_{k=0}^n x^k=\frac{1-x^{n+1}}{1-x}\quad(x\ne1)
+S_N=\frac4\pi\sum_{k=1}^{N}\frac{\sin((2k-1)x)}{2k-1}
+\frac1{n+1}\le R_n\le\frac1n
+\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}x^n}{n}
+y'=ky\ \Rightarrow\ y=Ce^{kx}
+y=xu,\qquad y'=u+xu'
+\mu=e^{\int P\,dx},\qquad(\mu y)'=\mu Q
+y'+Py=Qy^n,\qquad u=y^{1-n}
+y''=p\frac{dp}{dy},\qquad p=y'
+r^2+2ar+1=0
+y_p=\tfrac12 x\sin x
+x^2y''+xy'-4y=0
+y_{n+1}=ay_n+1
+x'=-y,\qquad y'=x
+\det\begin{pmatrix}a&c\\b&d\end{pmatrix}=ad-bc
+\det A=\sum_j a_{ij}A_{ij}
+x_i=\frac{\det A_i}{\det A}
+(AB)_{ij}=\sum_k a_{ik}b_{kj}
+A^{-1}=\frac{\operatorname{adj}(A)}{\det A}
+R_2\gets R_2-kR_1
+\det(A^n)=(\det A)^n
+\begin{pmatrix}I&kI\\0&I\end{pmatrix}\binom{u}{v}=\binom{u+kv}{v}
+[A\mid I]\longrightarrow[I\mid A^{-1}]
+\mathbf w=\mathbf u+k\mathbf v
+\mathbf u+\mathbf v-\mathbf w=0
+B=AP,\qquad y=P^{-1}x
+\mathbf w=\mathbf v-(\mathbf v\cdot\mathbf u)\mathbf u
+\operatorname{rank} A=\operatorname{rank}[A\mid b]
+x=x_p+x_h,\qquad Ax_h=0
+A\mathbf v=\lambda\mathbf v,\qquad\mathbf v\ne0
+P^{-1}AP=\Lambda
+Q^{\mathsf{T}}AQ=\Lambda
+x^2+2kxy+y^2=(x+ky)^2+(1-k^2)y^2
+A\succ0\iff\Delta_i>0\quad(i=1,\ldots,n)
+P(A\cup B)=P(A)+P(B)-P(A\cap B)
+P(A)=\frac{\operatorname{area}(A)}{\operatorname{area}(\Omega)}
+P(B\mid A)=\frac{P(A\cap B)}{P(A)}
+P(D\mid A)=\frac{P(A\mid D)P(D)}{P(A)}
+F(x)=P(X\le x)
+P(X=k)=\binom nk p^k(1-p)^{n-k}
+P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}
+P(X=k)=(1-p)^{k-1}p
+P(X=k)=\frac{\binom Mk\binom{N-M}{n-k}}{\binom Nn}
+F(x)=\int_{-\infty}^x f(t)\,dt
+P(X>t)=e^{-\lambda t}\quad(t\ge0)
+Z=\frac{X-\mu}{\sigma}
+P(X^2\le y)=P(-\sqrt y\le X\le\sqrt y)
+P(X=x)=\sum_y P(X=x,Y=y)
+f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}
+f_{X+Y}(z)=\int_{\mathbb R}f_X(x)f_Y(z-x)\,dx
+Y=\rho X+\sqrt{1-\rho^2}\,Z
+F(x,y)=P(X\le x,Y\le y)
+P(\max_i X_i\le x)=[F(x)]^n
+\operatorname{Var}(X)=E(X^2)-(EX)^2
+\operatorname{Cov}(X,Y)=E(XY)-EX\cdot EY
+P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2}
+Z_n=\frac{\sum_{i=1}^n X_i-n\mu}{\sigma\sqrt n}
+S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2
+\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)
+P(Z>z_\alpha)=\alpha
+L(p)=\binom{10}{k}p^k(1-p)^{10-k}
+E(\hat\theta)=\theta
+\bar X\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}
+\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1)
+\alpha=P(Z>c\mid H_0)
+z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}
+\chi^2=\frac{(n-1)S^2}{\sigma_0^2}

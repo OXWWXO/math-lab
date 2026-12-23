@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Lab · 数学可视化实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23265cef'/%3E%3Cpath d='M4 20Q9 4 16 16T28 12' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="graphs.js"></script>
+  <script defer src="formulas.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#285cf3"/><path d="M5 25Q11 5 19 20T35 15" stroke="white" fill="none" stroke-width="3.1" stroke-linecap="round"/><circle cx="27" cy="10" r="3" fill="#bdf2ff"/></svg>Math Lab</div>
+    <button id="catalog"><i data-icon="list"></i>考点目录 <small></small></button><nav aria-label="选择学科">
+      <button data-lab="0"><i data-icon="curve"></i>高等数学</button>
+      <button data-lab="1"><i data-icon="cube"></i>线性代数</button>
+      <button data-lab="2"><i data-icon="bars"></i>概率统计</button>
+    </nav>
+    <div class="actions">
+      <button id="guide"><i data-icon="book"></i>使用指南</button>
+      <button id="full" title="全屏演示" aria-label="全屏演示"><i data-icon="full"></i></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="copy"><button id="index"></button><h1></h1><p id="question"></p></div>
+    <svg id="art" viewBox="0 0 480 176" aria-hidden="true"></svg>
+  </div>
+  <div class="desk">
+    <section class="panel plot">
+      <div class="top">
+        <h2><i data-icon="plot"></i><span id="plotTitle"></span></h2>
+        <div id="legend"></div>
+      </div>
+      <div id="view"><svg id="chart" role="img"></svg></div>
+      <div class="bottom">
+        <span><i data-icon="drag"></i><span id="hint"></span></span>
+        <label><input id="toggle" type="checkbox" role="switch" checked><span id="toggleText"></span></label>
+      </div>
+    </section>
+    <section class="panel settings">
+      <div class="top">
+        <h2><i data-icon="tune"></i>实验参数</h2>
+        <button id="reset"><i data-icon="reset"></i>重置</button>
+      </div>
+      <div id="key"></div>
+      <div id="controls"></div>
+      <button id="play"></button>
+      <div id="results" aria-live="polite"></div>
+    </section>
+    <section class="panel lesson">
+      <div class="top"><h2><i data-icon="bulb"></i>分步讲解</h2>
+        <div class="pager"><button aria-label="上一步" id="prev"><i data-icon="left"></i></button><span id="page"></span><button aria-label="下一步" id="next"><i data-icon="right"></i></button></div>
+      </div>
+      <div id="steps"></div>
+      <div id="explain" aria-live="polite"></div>
+    </section>
+    <section class="panel quiz">
+      <div class="top"><h2><i data-icon="pen"></i>随堂小测</h2><span id="status"></span></div>
+      <div id="problem"></div>
+      <div id="answers"></div>
+      <p id="feedback" role="status"></p>
+    </section>
+  </div>
+  <div id="browse"><button id="back"></button><button id="forward"></button></div>
+</main>
+<dialog id="directory" aria-labelledby="listTitle">
+  <form method="dialog"><button aria-label="关闭目录"><i data-icon="close"></i></button></form>
+  <h2 id="listTitle">考点目录</h2>
+  <div class="filter">
+    <input type="search" id="search" placeholder="搜索考点、公式或关键词" aria-label="搜索考点">
+    <select id="paper" aria-label="卷型"><option value="">全部卷型</option><option value="1">数学一</option><option value="2">数学二</option><option value="3">数学三</option></select>
+  </div>
+  <div id="subjects"></div><div class="summary"><span id="totals"></span><select id="chapter" aria-label="选择章节"></select></div><div id="items"></div>
+</dialog>
+<footer class="wrap"><span>Math Lab　·　数学可视化实验室</span><span>离线可用　/　本地计算</span></footer>
+<dialog id="help" aria-labelledby="helpTitle">
+  <form method="dialog"><button aria-label="关闭"><i data-icon="close"></i></button></form>
+  <h2 id="helpTitle">使用指南</h2>
+  <p>先猜一猜标题下的问题，再动手验证。点击考点目录，按卷型、学科和关键词筛选。顶部学科按钮也能打开对应目录。答对的题会在本机标记。</p>
+  <ol>
+    <li><b>改一个参数。</b>在导数和行列式实验中拖动图上的圆点，或选中滑块后按方向键微调。贝叶斯实验可以切换到只看报警产品。</li>
+    <li><b>观察变化。</b>点击蓝色播放按钮自动演示，再次点击可暂停。重置会恢复当前实验的初始参数。</li>
+    <li><b>读懂公式。</b>用分步讲解的左右箭头查看推导，再做一道随堂小测。答错后可以重新选择。</li>
+  </ol>
+  <p>课堂投屏时可点击右上角的全屏按钮，按 Esc 退出。每个考点都可以收藏。卷型标签按近年公开大纲资料整理，便于复习定位，报考时请核对当年正式大纲。</p>
+</dialog>
+<noscript>请启用浏览器的 JavaScript 后打开实验室。</noscript>
+</body>
+</html>

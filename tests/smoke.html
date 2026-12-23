@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,"><title>Running</title>
+<h1 id="report">Running</h1>
+<iframe id="app" width="1280" height="900" title="实验室"></iframe>
+<script>
+const frame=document.getElementById('app'),report=document.getElementById('report');
+const check=(ok,reason)=>{if(!ok)throw new Error(reason)};
+const event=(target,type)=>target.dispatchEvent(new Event(type,{bubbles:true}));
+const wait=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+frame.onload=async()=>{
+ try{
+   const win=frame.contentWindow,doc=win.document,$=s=>doc.querySelector(s);
+   const count=Number($('#catalog small').textContent);
+   check(count===120,'数量');
+   $('#catalog').click();
+   $('#paper').value='2';event($('#paper'),'change');
+   check(doc.querySelectorAll('#items button').length===61,'数二目录');
+   $('#search').value='贝叶斯';event($('#search'),'input');
+   check(!$('#items button'),'数二排除概率论');
+   $('#paper').value='';event($('#paper'),'change');
+   check($('#items button').textContent.includes('贝叶斯'),'搜索');
+   $('#directory').close();
+   for(const width of [1280,375]){
+     frame.width=width;await wait();
+     for(let id=1;id<=count;id++){
+       const key=width+' #'+id;
+       win.history.replaceState(null,'','#lab-'+id);win.dispatchEvent(new Event('hashchange'));
+       check($('#index b').textContent.endsWith(String(id)),key+' 切换');
+       const slider=$('input[type=range]');
+       for(const v of [slider.max,slider.min]){
+          slider.value=v; event(slider,'input');
+          check($('#chart').childElementCount>1&&!/NaN|Infinity|undefined/.test($('#chart').innerHTML),key+' 图像');
+          check(!/NaN|Infinity|undefined/.test($('#results').innerText),key+' 结果');
+       }
+       $('#reset').click();$('#next').click();
+       check($('math')&&$('#explain').textContent.length>5,key+' 公式');
+       $('#next').click();check($('#next').disabled,key+' 例题');
+       check(doc.querySelectorAll('#answers button').length===3,key+' 小测');
+       check(doc.documentElement.scrollWidth<=win.innerWidth+1,key+' 页面横向溢出');
+       if(id%6===0){report.textContent=key;await wait()}
+     }
+   }
+   document.title=report.textContent='PASS 120 × 2';
+ }catch(e){document.title=report.textContent='FAIL '+e.message;throw e}
+};
+frame.src=location.hash==='#bundle'?'../MathLab.html':'../index.html';
+</script>
