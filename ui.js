@@ -72,7 +72,7 @@ function draw(){
  $('#chart').setAttribute('viewBox','0 0 '+w+' '+h);
  $('#chart').innerHTML=markup;
  $('#chart').setAttribute('aria-label',topic.title+'。'+rows.map(r=>r.join(' ')).join('，'));
- $('#legend').innerHTML=graph.keys?graph.keys.split('|').map((key,i)=>'<span class="mark m'+i+'">'+key+'</span>').join(''):'';
+ $('#legend').innerHTML=graph.keys?graph.keys.split('|').map((key,i)=>'<span class="mark series-'+i+'">'+key+'</span>').join(''):'';
  for(const [key] of inputs){
    const el=$('#val-'+key);
    el.value=state[key];
@@ -272,6 +272,30 @@ function browse(){
    btn.disabled=!t;btn.textContent=t?prefix+t.title:'';btn.onclick=()=>go(t);
  }
 }
+// Use exact words from the lesson without changing the accessible text.
+function heading(){
+ const {title,question,kind,subject}=topic;
+ document.body.dataset.subject=subject;
+ const match=title.match(kind==='derivative'?/导数/:kind==='bayes'?/贝叶斯公式/:/^[^与]+/);
+ if(match){
+   const concept=document.createElement('span');
+   concept.textContent=match[0];
+   $('h1').replaceChildren(title.slice(0,match.index),concept,title.slice(match.index+match[0].length));
+ }else $('h1').textContent=title;
+
+ const prompt=$('#question');
+ if(kind!=='derivative'){prompt.textContent=question;return}
+ // The question, legend, plot and readouts refer to the same two lines.
+ prompt.replaceChildren();
+ for(const word of question.split(/(割线|切线)/)){
+   if(word==='割线'||word==='切线'){
+     const term=document.createElement('strong');
+     term.className=word==='割线'?'series-1':'series-2';
+     term.textContent=word;
+     prompt.append(term);
+   }else prompt.append(word);
+ }
+}
 function show(){
  topic=lessons.find(t=>'#lab-'+t.id===location.hash)||lessons.find(t=>t.kind==='derivative');
  if(!topic.paper.includes($('#paper').value))$('#paper').value='';
@@ -282,7 +306,7 @@ function show(){
  document.body.dataset.kind=topic.kind;
  all('[data-lab]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lab===topic.subject));
  $('#index').innerHTML='<b>LAB '+num(topic.id)+'</b><span>'+topic.name+'</span>'+icon('down');
- $('h1').textContent=topic.title;$('#question').textContent=topic.question;
+ heading();
  $('#art').innerHTML=Graphics.art(topic.subject);
  const type=topic.kind||topic.render(state.t).graph.type;
  $('#plotTitle').textContent=({derivative:'函数图像',det:'向量与面积',bayes:'产品检测',field:'向量场',vec:'向量图',surface:'曲面与截线',bars:'数值比较',cloud:'样本散点图',sector:'扇形示意图'}[type]||'函数图像');
@@ -300,13 +324,13 @@ function directoryView(){
  select.innerHTML='<option value="">全部章节</option>'+active.map(c=>'<option value="'+c.index+'">'+c.name+'</option>').join('');
  select.value=active.some(c=>String(c.index)===prior)?prior:'';
  const list=available.filter(t=>!select.value||String(t.index)===select.value);
- $('#subjects').innerHTML=['全部',...titles].map((s,i)=>'<button aria-pressed="'+(i===subject+1)+'">'+s+'</button>').join('');
+ $('#subjects').innerHTML=['全部',...titles].map((s,i)=>'<button data-subject="'+(i-1)+'" aria-pressed="'+(i===subject+1)+'">'+s+'</button>').join('');
  all('#subjects button').forEach((b,i)=>b.onclick=()=>{subject=i-1;$('#chapter').value='';directoryView()});
  $('#totals').textContent=list.length+' 个考点　·　已答对 '+list.filter(t=>done.has(t.id)).length+' 题';
  $('#items').innerHTML=chapters.map(c=>{
    const group=list.filter(t=>t.index===c.index);
    if(!group.length)return '';
-   return '<h3>'+titles[c.subject]+'　/　'+c.name+'</h3>'+group.map(t=>'<button data-id="'+t.id+'" aria-current="'+(t===topic)+'"><small>'+num(t.id)+'</small>'+t.title+(done.has(t.id)?' ✓':'')+'<span>'+labels(t.paper)+'</span></button>').join('');
+   return '<h3 data-subject="'+c.subject+'">'+titles[c.subject]+'　/　'+c.name+'</h3>'+group.map(t=>'<button data-id="'+t.id+'" aria-current="'+(t===topic)+'"><small>'+num(t.id)+'</small>'+t.title+(done.has(t.id)?' ✓':'')+'<span>'+labels(t.paper)+'</span></button>').join('');
  }).join('')||'<p>没有匹配的考点，请修改关键词或卷型。</p>';
  $('#items').scrollTop=0;
 }

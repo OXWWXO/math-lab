@@ -6,7 +6,9 @@ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const path=(d,color=blue,width=2,more='')=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+more+'/>';
 const polygon=(pts,color,opacity=.14)=>'<polygon points="'+pts.join(' ')+'" fill="'+color+'" opacity="'+opacity+'"/>';
 const circle=(x,y,r,color,more='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" '+more+'/>';
-const label=(x,y,val,color=ink,size=13,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" '+attr+'>'+val+'</text>';
+// Use darker inks for small annotations on paper than for the plotted strokes.
+const labelInk=color=>color===orange?'var(--orange)':color===green?'var(--green)':color;
+const label=(x,y,val,color=ink,size=13,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" fill="'+labelInk(color)+'" font-size="'+size+'" text-anchor="'+anchor+'" '+attr+'>'+val+'</text>';
 const dash='stroke-dasharray="6 5"';
 const stroke='paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round"';
 const bold=stroke+' font-weight="700"';
@@ -25,18 +27,18 @@ function grid(g,w,h,assist){
  for(let i=Math.ceil(a/stepX);i<=b/stepX;i++){
    const x=X(i*stepX);
    piece+=path('M'+x+' 0V'+h,i%2?'#f5f3eb':'#e6e5dc',1);
-   if(i&&i%2===0&&x>15&&x<w-28&&Math.abs(x-x0)>16)axes+=label(x,y0+18,fmt(i*stepX),'#74756f',12,'middle',stroke);
+   if(i&&i%2===0&&x>15&&x<w-28&&Math.abs(x-x0)>16)axes+=label(x,y0+18,fmt(i*stepX),'#676961',12,'middle',stroke);
  }
  for(let i=Math.ceil(c/stepY);i<=d/stepY;i++){
    const y=Y(i*stepY);
    piece+=path('M0 '+y+'H'+w,i%2?'#f5f3eb':'#e6e5dc',1);
-   if(i&&i%2===0&&y>19&&y<h-9&&Math.abs(y-y0)>15)axes+=label(x0>=30?x0-9:x0+8,y+4,fmt(i*stepY),'#74756f',12,x0>=30?'end':'start',stroke);
+   if(i&&i%2===0&&y>19&&y<h-9&&Math.abs(y-y0)>15)axes+=label(x0>=30?x0-9:x0+8,y+4,fmt(i*stepY),'#676961',12,x0>=30?'end':'start',stroke);
  }
  const ax='#95978f';
  axes+=path('M0 '+y0+'H'+(w-7)+'l-6 -3m6 3l-6 3M'+x0+' '+h+'V7l-3 6m3 -6l3 6',ax,1.3)
    +label(w-16,y0-10,g.xlabel||'x',ink,15,'middle',stroke+' font-style="italic"')
    +label(x0+14,19,'y',ink,15,'middle',stroke+' font-style="italic"');
- if(x0>18&&a<=0&&b>=0&&c<=0&&d>=0)axes+=label(x0-10,y0+17,0,'#74756f',12,'end',stroke);
+ if(x0>18&&a<=0&&b>=0&&c<=0&&d>=0)axes+=label(x0-10,y0+17,0,'#676961',12,'end',stroke);
  if(g.poly?.length)piece+=polygon(g.poly.map(P),blue);
  if(g.shade){
    const [l,r]=g.shade,u=[],v=[];
