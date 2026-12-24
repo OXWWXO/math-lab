@@ -1,12 +1,14 @@
 'use strict';
 const Graphics=(()=>{
-const blue='#255bef', orange='#fa762e', green='#0a9f83', ink='#45516b', colors=[blue,orange,green,'#8996ab'];
+const blue='#214fa4', orange='#dc551b', green='#008674', ink='#343e50', colors=[blue,orange,green,'#8996ab'];
 const fmt=x=>String(+x.toFixed(3)).replace('-','−');
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const path=(d,color=blue,width=2,more='')=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+more+'/>';
 const polygon=(pts,color,opacity=.14)=>'<polygon points="'+pts.join(' ')+'" fill="'+color+'" opacity="'+opacity+'"/>';
 const circle=(x,y,r,color,more='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" '+more+'/>';
-const label=(x,y,val,color=ink,size=13,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" '+attr+'>'+val+'</text>';
+// Use darker inks for small annotations on paper than for the plotted strokes.
+const labelInk=color=>color===orange?'var(--orange)':color===green?'var(--green)':color;
+const label=(x,y,val,color=ink,size=13,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" fill="'+labelInk(color)+'" font-size="'+size+'" text-anchor="'+anchor+'" '+attr+'>'+val+'</text>';
 const dash='stroke-dasharray="6 5"';
 const stroke='paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round"';
 const bold=stroke+' font-weight="700"';
@@ -24,19 +26,19 @@ function grid(g,w,h,assist){
  const stepX=dx/2,stepY=dy/2;
  for(let i=Math.ceil(a/stepX);i<=b/stepX;i++){
    const x=X(i*stepX);
-   piece+=path('M'+x+' 0V'+h,i%2?'#f0f3f9':'#e3e9f4',1);
-   if(i&&i%2===0&&x>15&&x<w-28&&Math.abs(x-x0)>16)axes+=label(x,y0+18,fmt(i*stepX),'#748098',12,'middle',stroke);
+   piece+=path('M'+x+' 0V'+h,i%2?'#f5f3eb':'#e6e5dc',1);
+   if(i&&i%2===0&&x>15&&x<w-28&&Math.abs(x-x0)>16)axes+=label(x,y0+18,fmt(i*stepX),'#676961',12,'middle',stroke);
  }
  for(let i=Math.ceil(c/stepY);i<=d/stepY;i++){
    const y=Y(i*stepY);
-   piece+=path('M0 '+y+'H'+w,i%2?'#f0f3f9':'#e3e9f4',1);
-   if(i&&i%2===0&&y>19&&y<h-9&&Math.abs(y-y0)>15)axes+=label(x0>=30?x0-9:x0+8,y+4,fmt(i*stepY),'#748098',12,x0>=30?'end':'start',stroke);
+   piece+=path('M0 '+y+'H'+w,i%2?'#f5f3eb':'#e6e5dc',1);
+   if(i&&i%2===0&&y>19&&y<h-9&&Math.abs(y-y0)>15)axes+=label(x0>=30?x0-9:x0+8,y+4,fmt(i*stepY),'#676961',12,x0>=30?'end':'start',stroke);
  }
- const ax='#8b97b0';
+ const ax='#95978f';
  axes+=path('M0 '+y0+'H'+(w-7)+'l-6 -3m6 3l-6 3M'+x0+' '+h+'V7l-3 6m3 -6l3 6',ax,1.3)
    +label(w-16,y0-10,g.xlabel||'x',ink,15,'middle',stroke+' font-style="italic"')
    +label(x0+14,19,'y',ink,15,'middle',stroke+' font-style="italic"');
- if(x0>18&&a<=0&&b>=0&&c<=0&&d>=0)axes+=label(x0-10,y0+17,0,'#748098',12,'end',stroke);
+ if(x0>18&&a<=0&&b>=0&&c<=0&&d>=0)axes+=label(x0-10,y0+17,0,'#676961',12,'end',stroke);
  if(g.poly?.length)piece+=polygon(g.poly.map(P),blue);
  if(g.shade){
    const [l,r]=g.shade,u=[],v=[];
@@ -160,19 +162,33 @@ function graphic(g,w,h,assist){
  return {markup};
 }
 
+// Subject frontispieces. The same set of sections becomes a wave, a
+// transformed square or a bell curve. Keep the drawing out of the plot.
 function art(subject){
- const p=(x,z)=>{
-   const y=subject===0?Math.sin(1.45*x+.9*z)*Math.cos(.7*z)-.23*x:
-     subject===1?.21*(z*z-x*x):1.9*Math.exp(-.72*(x*x+z*z))-.42;
-   return [244+55*x-39*z,91+8*x+14*z-43*y];
- };
- let html='<defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".26" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="mask"><rect width="480" height="176" fill="url(#fade)"/></mask></defs><g mask="url(#mask)">';
- for(let k=0;k<2;k++)for(let i=-22;i<=22;i++){
-    const curve=times(81,j=>{let x=(j-40)*.079,z=i*.11;return (j?'L':'M')+(k?p(x,z):p(z*.99,x*.77))});
-    html+=path(curve,blue,.78,'opacity=".42"');
- }
- const pos=p(.96,0);
- return html+path(times(81,j=>(j?'L':'M')+p((j-40)*.079,0)),blue,2)+circle(...pos,6,orange,'stroke="white" stroke-width="2"')+'</g>';
+ const ink='#234d93',accent='#e85822';
+ const ticks=path('M15 98H465M240 9V187','#989e9d',.7,'stroke-dasharray="2 4"');
+ const crosses=times(4,i=>{
+   const x=i%2?465:15,y=i>1?172:24;
+   return path('M'+(x-4)+' '+y+'h8m-4 -4v8','#8d948c',.85);
+ });
+ const sections=times(73,i=>{
+   const u=i/36-1,x=240+153*u;
+   const stroke='stroke="'+ink+'" stroke-width=".88" fill="none"';
+   if(subject===0){
+     const y=98-19*Math.sin(4*u),angle=75*u-22;
+     return '<ellipse cx="'+x+'" cy="'+y+'" rx="27" ry="70" transform="rotate('+angle+' '+x+' '+y+')" '+stroke+'/>';
+   }
+   if(subject===1){
+     return '<rect x="'+(x-50)+'" y="48" width="100" height="100" transform="rotate('+(112*u)+' '+x+' 98)" '+stroke+'/>';
+   }
+   const y=142+12*u,peak=122*Math.exp(-3*u*u);
+   return path('M'+(x-60)+' '+y+'c36 0 34 -'+peak+' 60 -'+peak+'s24 '+peak+' 60 '+peak,ink,.85);
+ });
+ const point=subject===2?[240,20]:subject===1?[343,48]:[327,53];
+ const marker=path('M'+point+(subject===2?'l48 12h46':'l43 -29h49'),accent,1.2)+circle(...point,5,accent,'stroke="#fffaf1" stroke-width="1.5"');
+ const caption=label(448,181,['I  /  CALCULUS','II  /  LINEAR ALGEBRA','III  /  PROBABILITY'][subject],ink,10,'end','letter-spacing="1.6" font-family="Consolas,monospace"');
+ return ticks+crosses+'<g class="sections">'+sections+'</g>'+marker+caption;
 }
+
 return {graphic,art};
 })();

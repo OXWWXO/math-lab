@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Math Lab · 数学可视化实验室</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23265cef'/%3E%3Cpath d='M4 20Q9 4 16 16T28 12' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23214d98%22%20stroke-width%3D%222.2%22%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(-48%2022%2022)%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(12%2022%2022)%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(72%2022%2022)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23e75721%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="style.css">
   <script defer src="core.js"></script>
   <script defer src="lessons.js"></script>
@@ -16,14 +16,14 @@
 <body>
 <header>
   <div class="wrap bar">
-    <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#285cf3"/><path d="M5 25Q11 5 19 20T35 15" stroke="white" fill="none" stroke-width="3.1" stroke-linecap="round"/><circle cx="27" cy="10" r="3" fill="#bdf2ff"/></svg>Math Lab</div>
+    <div class="brand"><svg width="44" height="44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"><g stroke="#214d98" stroke-width="2.2"><ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate(-48 22 22)"/><ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate(12 22 22)"/><ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate(72 22 22)"/></g><circle cx="22" cy="22" r="4" fill="#e75721"/></svg><span>Math <em>Lab</em></span></div>
     <button id="catalog"><i data-icon="list"></i>考点目录 <small></small></button><nav aria-label="选择学科">
       <button data-lab="0"><i data-icon="curve"></i>高等数学</button>
       <button data-lab="1"><i data-icon="cube"></i>线性代数</button>
       <button data-lab="2"><i data-icon="bars"></i>概率统计</button>
     </nav>
     <div class="actions">
-      <button id="guide"><i data-icon="book"></i>使用指南</button>
+      <button id="guide" aria-label="使用指南"><i data-icon="book"></i>使用指南</button>
       <button id="full" title="全屏演示" aria-label="全屏演示"><i data-icon="full"></i></button>
     </div>
   </div>
@@ -31,9 +31,9 @@
 <main class="wrap">
   <div class="intro">
     <div class="copy"><button id="index"></button><h1></h1><p id="question"></p>
-      <div class="shortcuts"><button id="practiceLink">模拟题精讲 <i data-icon="down"></i></button><button class="openPapers">十年真题 <i data-icon="book"></i></button></div>
+      <div class="shortcuts"><button id="practiceLink"><i data-icon="pen"></i>模拟题精讲</button><button class="openPapers"><i data-icon="book"></i>十年真题</button></div>
     </div>
-    <svg id="art" viewBox="0 0 480 176" aria-hidden="true"></svg>
+    <svg id="art" viewBox="0 0 480 196" aria-hidden="true"></svg>
   </div>
   <div class="desk">
     <section class="panel plot">
