@@ -1,4 +1,4 @@
-<h1 align="center">Math Lab · 考研数学可视化实验室</h1>
+<h1 align="center"><a href="https://oxwwxo.github.io/math-lab/"><img src="docs/readme/cover.png" width="100%" alt="Math Lab · 考研数学可视化实验室"></a></h1>
 
 <p align="center">
   <strong>拖动图上的一个点，看看公式里的哪个量跟着变。</strong><br>
