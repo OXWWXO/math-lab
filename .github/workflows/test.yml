@@ -1,0 +1,27 @@
+name: MathLab core checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS syntax
+        run: |
+          node --check core.js
+          node --check graphs.js
+          node --check ui.js
+          node --check build.js
+      - name: Run unit tests
+        run: node --test tests/core.test.js
