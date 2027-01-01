@@ -7,9 +7,18 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/OXWWXO/math-lab/actions/workflows/test.yml"><img src="https://github.com/OXWWXO/math-lab/actions/workflows/test.yml/badge.svg" alt="MathLab core checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
+
+<p align="center">
   <a href="https://oxwwxo.github.io/math-lab/"><strong>在线打开 Math Lab ↗</strong></a>　·　
   <a href="https://github.com/OXWWXO/math-lab/raw/refs/heads/main/MathLab.html"><strong>下载单文件离线版</strong></a>　·　
   <a href="#实验画廊">实验画廊</a>　·　<a href="#十年真题">十年真题</a>
+</p>
+
+<p align="center">
+  <sub>配套实验室：<a href="https://github.com/OXWWXO/cs408-lab">CS408 Lab（考研 408）</a> · <a href="https://github.com/OXWWXO/NetLab">NetLab（计网实验）</a> · <a href="https://github.com/OXWWXO/cs408-rag">CS408 RAG（真题助教）</a> · <a href="https://oxwwxo.github.io/">全部项目 ↗</a></sub>
 </p>
 
 [![Math Lab 导数实验，拖动抛物线上的点 B，比较割线斜率 2.5 与切线斜率 1](docs/readme/derivative.png)](https://oxwwxo.github.io/math-lab/#lab-9)

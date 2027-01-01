@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Math Lab · 数学可视化实验室</title>
+  <meta name="theme-color" content="#214d98">
+<meta name="description" content="考研数学可视化实验室：高数、线代、概率统计共 22 章、120 个交互专题，支持数一/数二/数三筛选及 2017–2026 年 120 道真题精讲。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Math Lab · 考研数学可视化实验室">
+<meta property="og:description" content="拖动图形看公式变化：22 章、120 个交互专题与十年精选真题，支持离线安装与单文件下载。">
+<meta property="og:url" content="https://oxwwxo.github.io/math-lab/">
+<meta property="og:image" content="https://raw.githubusercontent.com/OXWWXO/math-lab/main/docs/readme/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Math Lab · 数学可视化实验室</title>
+<link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23214d98%22%20stroke-width%3D%222.2%22%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(-48%2022%2022)%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(12%2022%2022)%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%2220%22%20ry%3D%228%22%20transform%3D%22rotate(72%2022%2022)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23e75721%22%2F%3E%3C%2Fsvg%3E">
   <style>
 *{box-sizing:border-box}
@@ -459,6 +468,7 @@ h1{font:800 clamp(32px,3.4vw,48px)/1.28 var(--serif);letter-spacing:.015em;margi
   <p>课堂投屏时可点击右上角的全屏按钮，按 Esc 退出。每个考点都可以收藏。卷型标签按近年公开大纲资料整理，便于复习定位，报考时请核对当年正式大纲。</p>
 </dialog>
 <noscript>请启用浏览器的 JavaScript 后打开实验室。</noscript>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
 <script>
 'use strict';
 
