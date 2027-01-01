@@ -22,6 +22,7 @@ const num=x=>String(x).padStart(2,'0');
 const defaults={derivative:{curve:0,x:.5,h:1.5},det:{a:2,b:1,c:-1,d:2},bayes:{prior:10,hit:90,falseAlarm:10}};
 function initial(t){return {...(defaults[t.kind]||{t:t.params[4]}),assist:t.kind!=='bayes'}}
 try{JSON.parse(localStorage.getItem('mathlab.done.1')||'[]').forEach(id=>done.add(id))}catch{}
+const logQuiz=reviewBook('math',lessons.map(x=>({id:'lab-'+x.id,raw:x.id,name:x.title})),()=> 'lab-'+topic.id,['mathlab.done.1']);
 function mainModel(){
  if(!topic.kind)return topic.render(state.t);
  if(topic.kind==='derivative'){
@@ -59,6 +60,7 @@ function makeControls(){
  all('[data-curve]').forEach(btn=>btn.onclick=()=>{stop();state.curve=Number(btn.dataset.curve);page(step);draw()});
 }
 function draw(){
+ if(!topic)return;
  const {graph,eq,rows,extra}=mainModel();
  const formula=$('#key math');
  if(formula&&!topic.kind){
@@ -154,7 +156,7 @@ function quiz(){
    b.textContent='ABC'[i]+'　'+topic.choices[k];
    b.onclick=()=>{
      all('#answers button').forEach(v=>v.className='');
-     b.className=k?'wrong':'correct';
+     logQuiz(!k); b.className=k?'wrong':'correct';
      $('#feedback').textContent=(k?'再想一想。':'答对了！')+topic.reason;
      if(!k){done.add(topic.id);$('#status').textContent='✓ 已答对';try{localStorage.setItem('mathlab.done.1',JSON.stringify([...done]))}catch{}}
    };
@@ -297,7 +299,14 @@ function heading(){
  }
 }
 function show(){
- topic=lessons.find(t=>'#lab-'+t.id===location.hash)||lessons.find(t=>t.kind==='derivative');
+ const next=lessons.find(t=>'#lab-'+t.id===location.hash)||lessons.find(t=>t.kind==='derivative');
+ if(!advancedLessons[next.id-1]){
+   const hash=location.hash;
+   loadChapter(next.index).then(()=>{if(location.hash===hash && advancedLessons[next.id-1])show()})
+     .catch(()=>{if(location.hash===hash)$('#plotTitle').textContent='章节未载入，请联网刷新'});
+   return;
+ }
+ topic=next;
  if(!topic.paper.includes($('#paper').value))$('#paper').value='';
  stop();drag=null;
  if(!saved.has(topic.id))saved.set(topic.id,initial(topic));

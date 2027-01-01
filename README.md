@@ -23,6 +23,25 @@
 
 [![Math Lab 导数实验，拖动抛物线上的点 B，比较割线斜率 2.5 与切线斜率 1](docs/readme/derivative.png)](https://oxwwxo.github.io/math-lab/#lab-9)
 
+## 拖动图形后，用随堂题检验理解
+
+![Math Lab 的 15 秒操作演示](docs/demo.gif)
+
+答题后打开「复习本」，可按到期、错题或收藏筛选，查看每节答对次数。答错立即重练，到期后答对按 1、3、7、14、30 天安排下一轮。导出 JSON 可迁移复习本和完成进度，同一条复习记录保留更新时间较晚的一份。数据仅保存在浏览器。
+
+按章节加载进阶练习。按入口直接引用的未压缩脚本统计，由 2162 KiB 降至 1329 KiB，不计动态章节与后台预缓存。首次联网需等缓存安装完成。每个站点仅清理自己的旧版本。修改题库后执行 `node build.js` 生成目录、章节和单文件版。浏览器回归测试位于 `tests/browser.py`。
+
+### 实现与演进
+
+```mermaid
+flowchart LR
+专题目录 --> 图形与计算 --> 章节练习 --> 随堂小测 --> 复习本
+```
+
+[更新日志](CHANGELOG.md) · [版本发布](https://github.com/OXWWXO/math-lab/releases) · [全部作品](https://oxwwxo.github.io/)
+
+**Roadmap**　为薄弱专题增加同类变式题。
+
 ## 两点重合，割线就变成切线了吗？
 
 打开 [第 09 节 · 导数的几何意义](https://oxwwxo.github.io/math-lab/#lab-9)，保留默认的 `y = x²` 和 `x₀ = 0.5`。先猜猜图里的橙线会怎样转动，再拖动 B。

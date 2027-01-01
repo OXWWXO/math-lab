@@ -334,7 +334,20 @@ h1{font:800 clamp(32px,3.4vw,48px)/1.28 var(--serif);letter-spacing:.015em;margi
  @keyframes print-in{from{opacity:0;transform:translateY(5px)}}
 }
 
+#openReview,#reviewBook button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid #729b97;border-radius:8px;padding:6px 10px;background:#edf8f6;color:#125750;cursor:pointer;width:auto;height:auto}
+#reviewBook{width:min(500px,90vw);max-height:85dvh;padding:22px;border:0;border-radius:16px;background:#fff;color:#223837;text-align:left;font:14px/1.7 system-ui}
+#reviewBook::backdrop{background:#10252388}
+#reviewBook form{float:right}
+#reviewBook nav,#reviewBook footer{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:static}
+#reviewBook button:disabled{background:#125750;color:white}
+#reviewBook ol{padding:0;max-height:40vh;overflow:auto}
+#reviewBook li{list-style:none;border-bottom:1px solid #dbeae9;padding:9px 0;color:#536766}
+#reviewBook a{color:#125750;font-weight:650}
+#reviewBook input{max-width:190px}
+
 </style>
+
+
 
 
 
@@ -394,7 +407,7 @@ h1{font:800 clamp(32px,3.4vw,48px)/1.28 var(--serif);letter-spacing:.015em;margi
       <div id="explain" aria-live="polite"></div>
     </section>
     <section class="panel quiz">
-      <div class="top"><h2><i data-icon="pen"></i>随堂小测</h2><span id="status"></span></div>
+      <div class="top"><h2><i data-icon="pen"></i>随堂小测</h2><button id="openReview">复习本</button><span id="status"></span></div>
       <div id="problem"></div>
       <div id="answers"></div>
       <p id="feedback" role="status"></p>
@@ -1153,6 +1166,20 @@ const formulas = [
 ];
 </script>
 <script>
+const loadingChapters=new Map();
+function loadChapter(index){
+  if(!loadingChapters.has(index)) loadingChapters.set(index,new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='chapters/'+index+'.js';
+    s.onload=()=>{s.remove();resolve()};
+    s.onerror=()=>{loadingChapters.delete(index);s.remove();reject(Error('章节加载失败'))};
+    document.head.append(s);
+  }));
+  return loadingChapters.get(index);
+}
+
+</script>
+<script>
 const advancedLessons = [
 {"id":1,"guide":"在图中沿水平方向移动正弦曲线。固定一条水平线，交点的横坐标就是方程的解。峰顶或谷底只有一次接触，同一个周期的起点和终点也只能算一次。","tactic":"把方程化成两个正弦值，分别数出对应的角。","question":"在 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>2</mn><mi>π</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">[0,2\\pi)</annotation></semantics></math></span> 内，方程 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>2</mn><mi>a</mi><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo stretchy=\"false\">)</mo><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">\\sin^2(x-\\pi/6)-2a\\sin(x-\\pi/6)+a^2=1/4</annotation></semantics></math></span> 恰有三个不同的解。求全部实数 a 和对应三个解之和。","steps":["令 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">u=\\sin(x-\\pi/6)</annotation></semantics></math></span>。左边配成 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>u</mi><mo>−</mo><mi>a</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">(u-a)^2</annotation></semantics></math></span>，所以 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">u=a-1/2</annotation></semantics></math></span> 或 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">u=a+1/2</annotation></semantics></math></span>。两值相差 1，不会产生相同的角。","平移后仍恰好走完一个周期。在 (−1,1) 内每个高度取到两次，端点 ±1 各取一次，区间外取不到。","要凑出 3，只能是一个端点和一个内部值。若较小值为 −1，则 a=−1/2，较大值为 0。若较大值为 1，则 a=1/2，较小值为 0。","较小值为 1 会使另一值为 2，较大值为 −1 会使另一值为 −2。这两种情形都只有一个解。","当 u=0，<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo>=</mo><mi>k</mi><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">x-\\pi/6=k\\pi</annotation></semantics></math></span>，区间内取 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">x=\\pi/6,7\\pi/6</annotation></semantics></math></span>，和为 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">4\\pi/3</annotation></semantics></math></span>。","把 u=0 的两个角先保留。a=1/2 时还需要 u=1，即 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">x-\\pi/6=\\pi/2+2k\\pi</annotation></semantics></math></span>。a=−1/2 时还需要 u=−1，即 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>−</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo>=</mo><mn>3</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">x-\\pi/6=3\\pi/2+2k\\pi</annotation></semantics></math></span>。两种情形都只有 k=0 落在给定区间。"],"conclusion":"当 a=1/2，另一个角为 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo>+</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">\\pi/6+\\pi/2=2\\pi/3</annotation></semantics></math></span>，总和 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">2\\pi</annotation></semantics></math></span>。当 a=−1/2，另一个角为 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>6</mn><mo>+</mo><mn>3</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>=</mo><mn>5</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">\\pi/6+3\\pi/2=5\\pi/3</annotation></semantics></math></span>，总和 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">3\\pi</annotation></semantics></math></span>。"},
 {"id":2,"guide":"反函数从输出找回输入。图中先把横坐标平方，再把结果开方。限制横坐标非负后，才不会出现两个数对应同一平方值。复合两次就要按相反次序撤销两次。","tactic":"先消去反函数。注意除以 x 前单独检查零根。","question":"设 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">f(x)=x^3+x</annotation></semantics></math></span>，g 是它的反函数。讨论 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo stretchy=\"false\">(</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mi>a</mi><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">g(g(x))=ax</annotation></semantics></math></span> 的实根个数，并在恰有三个根时求所有根的平方和，可用一个方程的唯一正根表示。","steps":["<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>f</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">f&#x27;=3x^2+1&gt;0</annotation></semantics></math></span>，且两端极限为正负无穷，故 g 在全实轴有定义。两边先后作用两次 f，得到等价式 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">x=f(f(ax))</annotation></semantics></math></span>。","若 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">a\\le0</annotation></semantics></math></span>，对 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">x&gt;0</annotation></semantics></math></span> 右端非正，对 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">x&lt;0</annotation></semantics></math></span> 右端非负，故只能取 0。以下令 a&gt;0。","0 始终是解。对非零解令 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>t</mi><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">u=ax,\\ t=u^2&gt;0</annotation></semantics></math></span>。由 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">f(u)=u(1+t)</annotation></semantics></math></span> 得 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">f(f(u))=u(1+t)[1+t(1+t)^2]</annotation></semantics></math></span>。","把左边写成 u/a，约去非零的 u。得到 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>a</mi><mo>=</mo><mi>H</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>+</mo><mi>t</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">1/a=H(t)=1+t+t(1+t)^3</annotation></semantics></math></span>。","<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>H</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mn>3</mn></msup><mo>+</mo><mn>3</mn><mi>t</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">H&#x27;(t)=1+(1+t)^3+3t(1+t)^2&gt;0</annotation></semantics></math></span>，且 H(0)=1，H 趋于无穷。所以恰在 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">0&lt;a&lt;1</annotation></semantics></math></span> 时存在唯一正根 T。","这里用到了 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>a</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1/a&gt;1</annotation></semantics></math></span> 等价于 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">0&lt;a&lt;1</annotation></semantics></math></span>。若 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">a\\ge1</annotation></semantics></math></span>，则 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>a</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1/a\\le1</annotation></semantics></math></span>，而所有 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">t&gt;0</annotation></semantics></math></span> 都满足 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>H</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">H(t)&gt;H(0)=1</annotation></semantics></math></span>，所以找不到非零解。"],"conclusion":"此时 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo>=</mo><mo>±</mo><msqrt><mi>T</mi></msqrt></mrow><annotation encoding=\"application/x-tex\">u=\\pm\\sqrt T</annotation></semantics></math></span>，三根为 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mo>±</mo><msqrt><mi>T</mi></msqrt><mi mathvariant=\"normal\">/</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">0,\\pm\\sqrt T/a</annotation></semantics></math></span>，平方和为 <span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>T</mi><mi mathvariant=\"normal\">/</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">2T/a^2</annotation></semantics></math></span>。其余 a 只有零根，a=1 时 T=0 不能重复计数。"},
@@ -1400,6 +1427,92 @@ const pastPapers = [
 
 </script>
 <script>
+// Records are keyed by the route, never by display order.
+function reviewBook(site, catalog, active, progressKeys) {
+  const key = site + '.review.v1', day = 86400000;
+  let records = {}, filter = '全部', volatile = false;
+  try { records = JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+  catch { volatile = true; }
+  const dialog = document.createElement('dialog');
+  dialog.id = 'reviewBook';
+  dialog.innerHTML = `<form method="dialog"><button>关闭</button></form>
+    <h2>复习本</h2><p></p><nav></nav><ol></ol>
+    <footer><button>导出记录</button> <label>导入并合并 <input type="file" accept=".json"></label></footer>
+    <small>答对后按 1、3、7、14、30 天复习。答错立即重练。同一天重复答对只计一个间隔。</small>`;
+  document.body.append(dialog);
+  const get = s => dialog.querySelector(s);
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(records)); volatile = false; }
+    catch { volatile = true; }
+  }
+  function render() {
+    const now = Date.now(), rows = catalog.filter(x => records[x.id]);
+    const due = x => records[x.id].n && records[x.id].due <= now;
+    get('p').textContent = '练习过 ' + rows.filter(x=>records[x.id].n).length + ' / ' + catalog.length +
+      '   ·   到期 ' + rows.filter(due).length + '   ·   连续答对三轮 ' + rows.filter(x=>records[x.id].level>=3).length +
+      (volatile ? '   当前仅保存在内存，请及时导出' : '');
+    const nav = get('nav'), list = get('ol');
+    nav.replaceChildren(); list.replaceChildren();
+    function button(text, fn) {
+      const b = document.createElement('button'); b.textContent=text; b.onclick=fn; nav.append(b); return b;
+    }
+    const filters = {全部:()=>true, 到期:due, 错题:x=>records[x.id].wrong, 收藏:x=>records[x.id].star};
+    for (const name of Object.keys(filters)) button(name,()=>{filter=name;render()}).disabled=filter===name;
+    const id = active();
+    button(records[id]?.star?'★ 取消收藏':'☆ 收藏本节',()=>{
+      const r = records[id] ||= {n:0,correct:0,level:0,due:0};
+      r.star=!r.star; r.updated=Date.now(); save(); render();
+    });
+    for (const x of rows.filter(filters[filter]).sort((a,b)=>records[a.id].due-records[b.id].due)) {
+      const r=records[x.id], li=document.createElement('li'), a=document.createElement('a');
+      a.href='#'+x.id; a.textContent=(r.star?'★ ':'')+x.name; a.onclick=()=>dialog.close();
+      li.append(a, document.createElement('br'), r.n ? '答对 '+r.correct+'/'+r.n+' · '+(due(x)?'现在重练':new Date(r.due).toLocaleDateString()+' 复习'):'尚未答题');
+      list.append(li);
+    }
+    if (!list.children.length) list.textContent='暂无记录，完成随堂题后会自动加入。';
+  }
+  document.getElementById('openReview').onclick=()=>{render();dialog.showModal()};
+  get('footer button').onclick=()=>{
+    const progress={};
+    try { for(const k of progressKeys) progress[k]=JSON.parse(localStorage.getItem(k)||'[]'); } catch {}
+    const a=document.createElement('a');
+    a.download=key+'.json'; a.href=URL.createObjectURL(new Blob([JSON.stringify({key,records,progress})],{type:'application/json'}));
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
+  get('input').onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return; e.target.value='';
+    try {
+      if(f.size>1000000) throw Error();
+      const data=JSON.parse(await f.text()), merged={...records};
+      if(data.key!==key || !data.records || Array.isArray(data.records) || typeof data.records!=='object') throw Error();
+      for(const [id,r] of Object.entries(data.records)){
+        if(!catalog.some(x=>x.id===id) || ![r.n,r.correct,r.level,r.due,r.updated].every(v=>Number.isSafeInteger(v)&&v>=0)
+          || r.level>5 || r.correct>r.n || r.due>8640000000000000 || r.updated>Date.now()+day) throw Error();
+        if(!merged[id] || r.updated>merged[id].updated) merged[id]={n:r.n,correct:r.correct,level:r.level,due:r.due,updated:r.updated,wrong:r.wrong===true,star:r.star===true};
+      }
+      const updates=progressKeys.map(k=>{
+        const incoming=data.progress[k];
+        if(!Array.isArray(incoming)||incoming.some(v=>!catalog.some(x=>x.raw===v))) throw Error();
+        return [k,JSON.stringify([...new Set([...JSON.parse(localStorage.getItem(k)||'[]'),...incoming])])];
+      });
+      for(const [k,v] of updates) localStorage.setItem(k,v);
+      records=merged; save(); render(); if(!volatile)location.reload();
+    }catch{get('p').textContent='导入失败，请检查站点、文件格式或存储空间。'}
+  };
+  return ok=>{
+    const id=active(), now=Date.now(), r=records[id] ||= {n:0,correct:0,level:0,due:0};
+    r.n++; r.updated=now; r.wrong=!ok;
+    if(!ok){r.level=0;r.due=now;}
+    else {
+      r.correct++;
+      if(now>=r.due){r.due=now+day*[1,3,7,14,30][Math.min(r.level,4)];r.level=Math.min(5,r.level+1);}
+    }
+    save();
+  };
+}
+
+</script>
+<script>
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const paths={
@@ -1424,6 +1537,7 @@ const num=x=>String(x).padStart(2,'0');
 const defaults={derivative:{curve:0,x:.5,h:1.5},det:{a:2,b:1,c:-1,d:2},bayes:{prior:10,hit:90,falseAlarm:10}};
 function initial(t){return {...(defaults[t.kind]||{t:t.params[4]}),assist:t.kind!=='bayes'}}
 try{JSON.parse(localStorage.getItem('mathlab.done.1')||'[]').forEach(id=>done.add(id))}catch{}
+const logQuiz=reviewBook('math',lessons.map(x=>({id:'lab-'+x.id,raw:x.id,name:x.title})),()=> 'lab-'+topic.id,['mathlab.done.1']);
 function mainModel(){
  if(!topic.kind)return topic.render(state.t);
  if(topic.kind==='derivative'){
@@ -1461,6 +1575,7 @@ function makeControls(){
  all('[data-curve]').forEach(btn=>btn.onclick=()=>{stop();state.curve=Number(btn.dataset.curve);page(step);draw()});
 }
 function draw(){
+ if(!topic)return;
  const {graph,eq,rows,extra}=mainModel();
  const formula=$('#key math');
  if(formula&&!topic.kind){
@@ -1556,7 +1671,7 @@ function quiz(){
    b.textContent='ABC'[i]+'　'+topic.choices[k];
    b.onclick=()=>{
      all('#answers button').forEach(v=>v.className='');
-     b.className=k?'wrong':'correct';
+     logQuiz(!k); b.className=k?'wrong':'correct';
      $('#feedback').textContent=(k?'再想一想。':'答对了！')+topic.reason;
      if(!k){done.add(topic.id);$('#status').textContent='✓ 已答对';try{localStorage.setItem('mathlab.done.1',JSON.stringify([...done]))}catch{}}
    };
@@ -1699,7 +1814,14 @@ function heading(){
  }
 }
 function show(){
- topic=lessons.find(t=>'#lab-'+t.id===location.hash)||lessons.find(t=>t.kind==='derivative');
+ const next=lessons.find(t=>'#lab-'+t.id===location.hash)||lessons.find(t=>t.kind==='derivative');
+ if(!advancedLessons[next.id-1]){
+   const hash=location.hash;
+   loadChapter(next.index).then(()=>{if(location.hash===hash && advancedLessons[next.id-1])show()})
+     .catch(()=>{if(location.hash===hash)$('#plotTitle').textContent='章节未载入，请联网刷新'});
+   return;
+ }
+ topic=next;
  if(!topic.paper.includes($('#paper').value))$('#paper').value='';
  stop();drag=null;
  if(!saved.has(topic.id))saved.set(topic.id,initial(topic));
