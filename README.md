@@ -33,10 +33,7 @@
 
 ### 实现与演进
 
-```mermaid
-flowchart LR
-专题目录 --> 图形与计算 --> 章节练习 --> 随堂小测 --> 复习本
-```
+![专题目录 → 图形与计算 → 章节练习 → 随堂小测 → 复习本](docs/architecture.svg)
 
 [更新日志](CHANGELOG.md) · [版本发布](https://github.com/OXWWXO/math-lab/releases) · [全部作品](https://oxwwxo.github.io/)
 
